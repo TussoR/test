@@ -1,0 +1,7 @@
+config.yaml
+tiktok_token.json
+output/
+cacbot/adimlar.json
+music/*
+!music/.gitkeep
+__pycache__/

@@ -1,0 +1,61 @@
+# ================= VİDEO BOTU =================
+cta: "Link profilde!"                     # son saniyelerde çıkan yazı
+hashtags: "#roblox #robloxoutfit #robloxugc #roblox_fyp #fyp"
+caption: "{hook} {items}\n{hashtags}"     # TikTok açıklaması şablonu
+video_seconds: 12
+theme:                                    # renkler (hex)
+  top: "#1b0f3b"
+  bottom: "#ff3d7f"
+  accent: "#ffd400"
+font: ""                # boş = otomatik (Arial Bold). İstersen .ttf yolu: "C:/Windows/Fonts/impact.ttf"
+music_dir: "music"      # bu klasöre mp3 koyarsan rastgele biri videoya eklenir (boşsa sessiz)
+output_dir: "output"
+
+# Elle tanımladığın videolar  ->  Video-Uret.bat
+videolar:
+  # Outfit videosu: avatar ortada, itemler altta kart olarak gelir
+  - type: outfit
+    outfit_id: 0          # Roblox'ta kayıtlı outfit ID'si (avatar.roblox.com'daki outfit)
+    # user_id: 0          # outfit_id yerine bunu yazarsan o kullanıcının ŞU ANKİ avatarı kullanılır (daha net görüntü)
+    # items: [0, 0]       # gösterilecek item ID'leri (boşsa outfit'teki itemler alınır)
+    highlight: [0]        # KENDİ yaptığın item ID'leri -> "YENİ" rozeti + öne çıkar
+    hook: "BU KOMBİN 100 ROBUX ALTINDA"
+
+  # Tek item videosu
+  - type: item
+    asset_id: 0           # şapkanın ID'si
+    hook: "YENİ ŞAPKA ÇIKTI"
+    # user_id: 0          # yazarsan avatar büyük gösterilir, şapka altta kart olur
+
+# Otomatik mod  ->  Video-Oto.bat / Bot-Surekli.bat
+oto:
+  creator_id: 0           # senin Roblox kullanıcı ID'n (veya grup ID'n)
+  creator_type: User      # User veya Group
+  max_items: 30           # mağazadan kaç item taransın
+  per_run: 3              # her çalıştırmada en fazla kaç yeni video
+  avatar_user_id: 0       # 0 = sadece item görseli; ID yazarsan o avatar da gösterilir
+  hooks:                  # rastgele seçilir
+    - "YENİ ÇIKTI"
+    - "BU ŞAPKA ÇOK TATLI"
+    - "SADECE BİRKAÇ ROBUX"
+
+dongu_saat: 6             # Bot-Surekli.bat kaç saatte bir çalışsın
+
+# ================= TIKTOK =================
+# developers.tiktok.com -> uygulama oluştur -> Content Posting API + Login Kit ekle
+tiktok:
+  client_key: ""
+  client_secret: ""
+  redirect_uri: ""        # TikTok geliştirici panelinde kayıtlı olan redirect URI'nin aynısı
+  mode: inbox             # inbox = taslak olarak telefonuna düşer (önerilen) | direct = direkt paylaş
+  privacy: PUBLIC_TO_EVERYONE   # direct modda; uygulama onaylanana kadar TikTok sadece SELF_ONLY izin verir
+  max_per_run: 3
+
+# ================= CAC MAKROSU =================
+cac:
+  sapka_id: "0"                     # kendi şapkanın ID'si (arama kutusuna yazılır)
+  isimler:                          # paylaşılan outfit'e verilecek isim, {n} = sıra numarası
+    - "recreate {n}"
+  adimlar_arasi_bekleme: 1.0        # saniye
+  paylasimlar_arasi_bekleme: 90     # saniye
+  max_paylasim: 30
